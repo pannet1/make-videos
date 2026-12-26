@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:05,387
+Have you ever walked into a pitch dark bathroom and fumbled around for the switch?
+
+2
+00:00:05,337 --> 00:00:09,937
+Or noticed, hours later, that the light was still burning?
+
+3
+00:00:09,937 --> 00:00:19,300
+In most homes, the bathroom light is switched on and off a dozen times a day — and there's always that one light nobody remembered to switch off.
+

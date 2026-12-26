@@ -1,1 +1,1 @@
-Because this logic runs locally on the switchboard's microcontroller, it works with zero cloud and zero hub dependency. Even if Wi-Fi, Thread, or Home Assistant goes offline, the bathroom automates seamlessly. And the physical wall switches retain complete mechanical override at all times. Reliable, shower-proof, and battery-free.
+And all of this happens inside your own home. No internet needed, no app, nothing to sign up for — and nothing watching you. The light simply behaves the way you always wished it would. Every single time.

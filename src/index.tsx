@@ -1,4 +1,14 @@
 import {
+  TshirtAuctionReel,
+  TshirtAuctionYouTube,
+  TshirtAuctionReelClean,
+  TshirtAuctionYouTubeClean,
+  TshirtAuctionThumb,
+  TshirtAuctionInstaCover,
+  TOTAL_FRAMES as TSHIRT_FRAMES,
+  FPS as TSHIRT_FPS,
+} from './videos/tshirt-auction/TshirtAuction';
+import {
   BathroomPattern,
   BathroomScene1Problem,
   BathroomScene2Sensor,
@@ -84,7 +94,7 @@ const Root: React.FC = () => (
     <Composition
       id="BathroomPattern"
       component={BathroomPattern}
-      durationInFrames={4284}
+      durationInFrames={2852}
       fps={30}
       width={1920}
       height={1080}
@@ -92,7 +102,7 @@ const Root: React.FC = () => (
     <Composition
       id="BathroomScene1Problem"
       component={BathroomScene1Problem}
-      durationInFrames={766}
+      durationInFrames={590}
       fps={30}
       width={1920}
       height={1080}
@@ -100,7 +110,7 @@ const Root: React.FC = () => (
     <Composition
       id="BathroomScene2Sensor"
       component={BathroomScene2Sensor}
-      durationInFrames={868}
+      durationInFrames={636}
       fps={30}
       width={1920}
       height={1080}
@@ -108,7 +118,7 @@ const Root: React.FC = () => (
     <Composition
       id="BathroomScene3Wiring"
       component={BathroomScene3Wiring}
-      durationInFrames={777}
+      durationInFrames={494}
       fps={30}
       width={1920}
       height={1080}
@@ -116,7 +126,7 @@ const Root: React.FC = () => (
     <Composition
       id="BathroomScene4StateMachine"
       component={BathroomScene4StateMachine}
-      durationInFrames={1073}
+      durationInFrames={636}
       fps={30}
       width={1920}
       height={1080}
@@ -124,12 +134,46 @@ const Root: React.FC = () => (
     <Composition
       id="BathroomScene5LocalFirst"
       component={BathroomScene5LocalFirst}
-      durationInFrames={800}
+      durationInFrames={496}
       fps={30}
       width={1920}
       height={1080}
     />
     <Still id="BathroomThumbnail" component={BathroomThumbnail} width={1920} height={1080} />
+    <Composition
+      id="TshirtAuctionReel"
+      component={TshirtAuctionReel}
+      durationInFrames={TSHIRT_FRAMES}
+      fps={TSHIRT_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="TshirtAuctionYouTube"
+      component={TshirtAuctionYouTube}
+      durationInFrames={TSHIRT_FRAMES}
+      fps={TSHIRT_FPS}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="TshirtAuctionReelClean"
+      component={TshirtAuctionReelClean}
+      durationInFrames={TSHIRT_FRAMES}
+      fps={TSHIRT_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="TshirtAuctionYouTubeClean"
+      component={TshirtAuctionYouTubeClean}
+      durationInFrames={TSHIRT_FRAMES}
+      fps={TSHIRT_FPS}
+      width={1920}
+      height={1080}
+    />
+    <Still id="TshirtAuctionThumb" component={TshirtAuctionThumb} width={1280} height={720} />
+    <Still id="TshirtAuctionInstaCover" component={TshirtAuctionInstaCover} width={1080} height={1920} />
   </>
 );
 

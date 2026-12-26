@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:02,812
+The fix is beautifully simple.
+
+2
+00:00:02,762 --> 00:00:11,950
+A tiny sensor is fitted on the door frame, and a small magnet on the door itself — the same quiet trick used in shop door alarms.
+
+3
+00:00:11,950 --> 00:00:13,825
+No cameras.
+
+4
+00:00:13,825 --> 00:00:15,937
+No microphones.
+
+5
+00:00:15,937 --> 00:00:20,812
+It only knows one thing: is the door open, or closed.
+

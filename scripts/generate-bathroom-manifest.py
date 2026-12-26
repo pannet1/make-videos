@@ -17,10 +17,10 @@ TXT_DIR = os.path.join(VIDEO_DIR, "vo")
 OUTPUT_MANIFEST = os.path.join(TXT_DIR, "manifest.json")
 OUTPUT_EDL = os.path.join(VIDEO_DIR, "edit/edl.json")
 
-VO_START = [0, 766, 1634, 2411, 3484]
-VO_LEN = [766, 868, 777, 1073, 800]
+VO_START = [0, 590, 1226, 1720, 2356]
+VO_LEN = [590, 636, 494, 636, 496]
 FPS = 30
-TOTAL_FRAMES = 4284
+TOTAL_FRAMES = 2852
 
 SCENE_NAMES = ["SceneProblem", "SceneSensor", "SceneWiring", "SceneStateMachine", "SceneLocalFirst"]
 SUB_COMP_IDS = ["BathroomScene1Problem", "BathroomScene2Sensor", "BathroomScene3Wiring", "BathroomScene4StateMachine", "BathroomScene5LocalFirst"]
@@ -34,10 +34,10 @@ TITLES = [
 TXT_FILES = ["00-problem.txt", "01-sensor.txt", "02-wiring.txt", "03-statemachine.txt", "04-local-first.txt"]
 SUBTITLE_CUES = [
     [1, 2, 3],
-    [4, 5, 6],
-    [7, 8, 9],
-    [10, 11, 12, 13],
-    [14, 15, 16]
+    [4, 5, 6, 7, 8],
+    [9, 10, 11],
+    [12, 13, 14, 15],
+    [16, 17, 18, 19]
 ]
 
 data = {

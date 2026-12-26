@@ -1,65 +1,78 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.333
-Most smart bathrooms fail for one simple reason: sensors hate steam.
+00:00:00.100 --> 00:00:05.387
+Have you ever walked into a pitch dark bathroom and fumbled around for the switch?
 
 2
-00:00:07.333 --> 00:00:17.333
-PIR motion sensors cannot see through glass shower cabins, mmWave radars suffer from reflection noise, and battery sensors die in high humidity.
+00:00:05.337 --> 00:00:09.937
+Or noticed, hours later, that the light was still burning?
 
 3
-00:00:17.333 --> 00:00:25.500
-Even worse, naive rules like "turn light on when door closes" leave you stepping into pitch darkness.
+00:00:09.937 --> 00:00:19.300
+In most homes, the bathroom light is switched on and off a dozen times a day — and there's always that one light nobody remembered to switch off.
 
 4
-00:00:25.533 --> 00:00:34.000
-Instead of struggling with wireless sensors inside the shower, Apartment Thread exploits the bathroom door as an absolute physical boundary.
+00:00:19.767 --> 00:00:22.479
+The fix is beautifully simple.
 
 5
-00:00:34.000 --> 00:00:42.667
-We use a ₹57 MC-38 wired magnetic reed switch mounted on the exterior door jamb—completely isolated from interior moisture.
+00:00:22.429 --> 00:00:31.617
+A tiny sensor is fitted on the door frame, and a small magnet on the door itself — the same quiet trick used in shop door alarms.
 
 6
-00:00:42.667 --> 00:00:54.433
-When the gap is under 15mm, the dry contact closes with zero battery maintenance and perpetual reliability.
+00:00:31.617 --> 00:00:33.492
+No cameras.
 
 7
-00:00:54.467 --> 00:01:03.000
-In typical Indian apartments, a modular switchboard sits right next to the bathroom door frame.
+00:00:33.492 --> 00:00:35.604
+No microphones.
 
 8
-00:01:03.000 --> 00:01:11.667
-We pull a 2-core wire through concealed conduit directly into input S2 of a Tinxy smart switch, leaving Relay 2 unconnected as a dummy channel.
+00:00:35.604 --> 00:00:40.479
+It only knows one thing: is the door open, or closed.
 
 9
-00:01:11.667 --> 00:01:20.333
-Input S2 triggers a hardware GPIO interrupt in under 5ms on the ESP8266 silicon with zero wireless latency.
+00:00:40.933 --> 00:00:44.720
+It hides inside the switchboard you already have.
 
 10
-00:01:20.367 --> 00:01:28.667
-State 1: Opening the door immediately turns the light ON (<5ms)—illuminating the threshold before you enter.
+00:00:44.670 --> 00:00:52.958
+Nothing new on the wall, no batteries to charge, and your ordinary switches keep working exactly the way they always did.
 
 11
-00:01:28.667 --> 00:01:37.333
-State 2: Closing the door locks the vanity light and exhaust fan ON indefinitely—completely immune to shower steam or stillness.
+00:00:52.958 --> 00:00:56.958
+Flip them yourself any time — the two never fight.
 
 12
-00:01:37.333 --> 00:01:46.000
-State 3: Opening the door to exit starts a gentle 60-second vacancy countdown and ventilation dissipation cycle.
+00:00:57.400 --> 00:01:00.287
+Now watch it in everyday life.
 
 13
-00:01:46.000 --> 00:01:56.100
-State 4: When the timer expires, the lights shut off automatically. A self-correcting loop that never desyncs.
+00:01:00.237 --> 00:01:05.312
+Push the door open, and the light comes on before you even step in.
 
 14
-00:01:56.133 --> 00:02:04.667
-The entire pattern is 100% local-first. If Wi-Fi drops or Home Assistant crashes, the switchboard operates identically on local silicon.
+00:01:05.312 --> 00:01:11.775
+Take your time inside — the light and the exhaust fan stay on as long as the door is closed.
 
 15
-00:02:04.667 --> 00:02:13.667
-Standard physical rocker switches preserve manual override at all times, backed by a 45-minute safety watchdog.
+00:01:11.775 --> 00:01:18.137
+And when you open the door to leave, everything switches off by itself a few moments later.
 
 16
-00:02:13.667 --> 00:02:22.767
-High-reliability residential automation retrofitted into standard Indian modular switchboards for under ₹1,500 INR.
+00:01:18.600 --> 00:01:21.937
+And all of this happens inside your own home.
+
+17
+00:01:21.887 --> 00:01:28.237
+No internet needed, no app, nothing to sign up for — and nothing watching you.
+
+18
+00:01:28.237 --> 00:01:32.500
+The light simply behaves the way you always wished it would.
+
+19
+00:01:32.500 --> 00:01:34.675
+Every single time.
+

@@ -157,6 +157,12 @@ console.log(r.chromium || "-", shell ? shell.revision : "-", shell ? "Y" : "N");
 }
 
 # --- container bootstrap -----------------------------------------------------
+# Absolute output paths must be translated: the project lives at /workspace in
+# the container, so a host path like /home/.../make-videos/out/x.png would be
+# created INSIDE the container's writable layer and never reach the host.
+if [[ "${OUTPUT}" == "${PROJECT_DIR}"/* ]]; then
+  OUTPUT="${OUTPUT#"${PROJECT_DIR}/"}"
+fi
 if ! docker inspect "${CONTAINER_NAME}" >/dev/null 2>&1; then
   docker run -d --name "${CONTAINER_NAME}" -v "${PROJECT_DIR}:/workspace" \
     "${IMAGE}" sh -c "tail -f /dev/null" >/dev/null

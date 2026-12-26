@@ -13,19 +13,19 @@ mkdir -p "${IMG_DIR}"
 
 echo "=== Rendering Bathroom Pattern Scene Stills & Thumbnail ==="
 
-echo "1/6 Rendering Scene 1 (Problem & Sensor Limitations)..."
+echo "1/6 Rendering Scene 1 (The everyday problem)..."
 ./render.sh BathroomScene1Problem --still --frame 50 -o "${IMG_DIR}/scene-01-problem.png"
 
-echo "2/6 Rendering Scene 2 (Physical Boundary Determinism)..."
+echo "2/6 Rendering Scene 2 (The door-frame sensor)..."
 ./render.sh BathroomScene2Sensor --still --frame 50 -o "${IMG_DIR}/scene-02-sensor.png"
 
-echo "3/6 Rendering Scene 3 (In-Wall Dummy Channel Wiring)..."
+echo "3/6 Rendering Scene 3 (Hides in your switchboard)..."
 ./render.sh BathroomScene3Wiring --still --frame 50 -o "${IMG_DIR}/scene-03-wiring.png"
 
-echo "4/6 Rendering Scene 4 (4-State Presence Engine)..."
+echo "4/6 Rendering Scene 4 (A day with it)..."
 ./render.sh BathroomScene4StateMachine --still --frame 50 -o "${IMG_DIR}/scene-04-state-machine.png"
 
-echo "5/6 Rendering Scene 5 (100% Local-First Network Topology)..."
+echo "5/6 Rendering Scene 5 (Private, simple, yours)..."
 ./render.sh BathroomScene5LocalFirst --still --frame 50 -o "${IMG_DIR}/scene-05-local-first.png"
 
 echo "6/6 Rendering Master 1080p Thumbnail Still..."

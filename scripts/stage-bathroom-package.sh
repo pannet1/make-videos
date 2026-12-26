@@ -49,42 +49,38 @@ else
   # 3. Generate clean YouTube metadata text file
   cat <<'EOF' > "${DIST_DIR}/00-youtube-metadata.txt"
 === YOUTUBE VIDEO TITLE ===
-How to Automate Bathroom Lighting without Motion Sensors | Apartment Thread
+The Door That Turns the Bathroom Light On (And Off) By Itself | Apartment Thread
 
 === CATEGORY ===
-Science & Technology
+Howto & Style
 
 === TAGS (COPY & PASTE INTO YOUTUBE TAGS BOX) ===
-smart home, home automation, apartment thread, matter over thread, esphome, tinxy, door sensor, reed switch, mc38, local first, zero cloud, home assistant, indian apartments, switchboard retrofit
+home tips, bathroom light, automatic light, door sensor, smart home, indian homes, apartment living, home automation, no apps, simple living, apartment thread, home upgrade
 
 === DESCRIPTION ===
-Why do smart bathrooms fail?
-PIR motion sensors can't see through glass shower cabins, 24GHz mmWave radar suffers from tile reflection noise and water droplet vibration, and naive "door closed = ON" rules leave you stepping into pitch darkness.
+Ever walked into a pitch dark bathroom and fumbled for the switch? Or found a light burning all night for no reason?
 
-In this video, we break down the Apartment Thread Bathroom Pattern (BA-01):
-1. Physical Boundary Determinism: Using the bathroom door as an absolute physical boundary with a ₹57 passive MC-38 magnetic reed switch.
-2. Steam & Moisture Isolation: Mounting the dry contact on the exterior door jamb away from shower condensation.
-3. The In-Wall Dummy Channel: Wiring the sensor directly into switch input S2 of an adjacent Tinxy modular smart switchboard.
-4. The Sub-5ms 4-State Machine: Evaluating entry, occupied latch, exit grace period, and auto-off locally on silicon.
-5. 100% Local-First Architecture: Zero cloud, zero hub dependency, zero batteries, with full mechanical wall switch override.
+Here's a beautifully simple fix: a tiny sensor on the door frame and a small magnet on the door — the same quiet trick used in shop door alarms. Push the door open, and the light is already on. Take your time inside. Open the door to leave, and everything switches off by itself a few moments later.
+
+No apps. No cameras. No batteries. No internet. Your ordinary switches keep working exactly as before — flip them yourself any time, the two never fight. And everything happens inside your own home: nothing watching, nothing to sign up for.
 
 TIMESTAMPS:
-00:00 - Why Smart Bathrooms Fail (PIR & mmWave Trap)
-00:25 - Physical Boundary Determinism (MC-38 Reed Switch)
-00:54 - In-Wall Dummy Channel Wiring (Tinxy S2 Decoupling)
-01:20 - The 4-State Presence Engine (Sub-5ms Local Logic)
-01:56 - 100% Local-First & Fail-Safe Architecture
+00:00 - The light nobody gets right
+00:22 - The fix: the door already knows
+00:43 - Hides in the switchboard you already have
+01:01 - Everyday life, no hands
+01:24 - Inside your own four walls
 
-Full documentation & wiring schematics:
+Full write-up:
 https://github.com/pannet1/ApartmentThread
 
 TECHNICAL SPECS:
 - Preset: YouTube 16:9 Full HD (1920x1080) @ 30 FPS
-- Runtime: 4,284 frames (~142.8 seconds / 2m 22.8s)
+- Runtime: 3,047 frames (~101.6 seconds / 1m 42s)
 - Audio Voiceover: Microsoft Edge Neural TTS (en-IN-PrabhatNeural)
 - Loudness: -16.7 LUFS Integrated, -2.0 dBFS Peak (EBU R128 Compliant)
 - Framework: rendiv (React 19 + TypeScript in Docker)
-- Subtitles: English (India) Closed Captions (16 timed cues)
+- Subtitles: English (India) Closed Captions (19 timed cues)
 - Audio Manifest: 04-audio-manifest.json (SHA-256 Verified Integrity)
 - Edit Decision List: 04-edit-decision-list.json (5 Scene Cuts, 4 Joint Checks)
 - Release Checksums: 08-checksums.sha256 (SHA-256 Bundle Integrity)
@@ -181,16 +177,16 @@ with open(os.path.join(dist, "04-edit-decision-list.json")) as ef:
     import json
     staged_edl = json.load(ef)
     assert len(staged_edl.get("cuts", [])) == 5, "Staged EDL cuts count invalid"
-    assert staged_edl.get("total_frames") == 4284, "Staged EDL total frames mismatch"
+    assert staged_edl.get("total_frames") == 3047, "Staged EDL total frames mismatch"
 
 import re
 srt_pattern = re.compile(r"(\d+)\n(\d{2}:\d{2}:\d{2},\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2},\d{3})\n(.*?)(?=\n\d+\n|\n*$)", re.DOTALL)
 vtt_pattern = re.compile(r"(\d+)\n(\d{2}:\d{2}:\d{2}\.\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}\.\d{3})\n(.*?)(?=\n\d+\n|\n*$)", re.DOTALL)
 staged_srt = list(srt_pattern.finditer(open(os.path.join(dist, "02-subtitles-en-IN.srt")).read().strip()))
 staged_vtt = list(vtt_pattern.finditer(open(os.path.join(dist, "02-subtitles-en-IN.vtt")).read().strip()))
-assert len(staged_srt) == 16, "Staged SRT cue count mismatch"
-assert len(staged_vtt) == 16, "Staged VTT cue count mismatch"
-for i in range(16):
+assert len(staged_srt) == 19, "Staged SRT cue count mismatch"
+assert len(staged_vtt) == 19, "Staged VTT cue count mismatch"
+for i in range(19):
     assert staged_srt[i].group(4).strip() == staged_vtt[i].group(4).strip(), f"Staged subtitle text mismatch at cue {i+1}"
 
 with open(os.path.join(dist, "05-publishing-guide.md")) as pf:

@@ -26,8 +26,8 @@ base = os.environ.get("PROJECT_DIR", os.getcwd())
 vo_dir = f"{base}/public/bathroom-pattern/vo"
 video_dir = f"{base}/videos/bathroom-pattern"
 
-VO_START = [0, 766, 1634, 2411, 3484]
-VO_LEN = [766, 868, 777, 1073, 800]
+VO_START = [0, 590, 1226, 1720, 2356]
+VO_LEN = [590, 636, 494, 636, 496]
 FPS = 30
 
 for i in range(5):
@@ -73,11 +73,11 @@ vtt_pattern = re.compile(r"(\d+)\n(\d{2}:\d{2}:\d{2}\.\d{3})\s*-->\s*(\d{2}:\d{2
 srt_matches = list(srt_pattern.finditer(srt_text))
 vtt_matches = list(vtt_pattern.finditer(vtt_text))
 
-assert len(srt_matches) == 16, f"Expected 16 cues in captions.srt, found {len(srt_matches)}"
-assert len(vtt_matches) == 16, f"Expected 16 cues in captions.vtt, found {len(vtt_matches)}"
+assert len(srt_matches) == 19, f"Expected 19 cues in captions.srt, found {len(srt_matches)}"
+assert len(vtt_matches) == 19, f"Expected 19 cues in captions.vtt, found {len(vtt_matches)}"
 
 prev_start = -0.001
-for i in range(16):
+for i in range(19):
     s_idx, s_st, s_et, s_txt = int(srt_matches[i].group(1)), srt_matches[i].group(2), srt_matches[i].group(3), srt_matches[i].group(4).strip()
     v_idx, v_st, v_et, v_txt = int(vtt_matches[i].group(1)), vtt_matches[i].group(2), vtt_matches[i].group(3), vtt_matches[i].group(4).strip()
     
@@ -96,7 +96,7 @@ for i in range(16):
 # Verify voiceover manifest integrity
 with open(f"{video_dir}/vo/manifest.json") as f:
     manifest = json.load(f)
-assert manifest["total_composition_frames"] == 4284, "Manifest frame count mismatch"
+assert manifest["total_composition_frames"] == 2852, "Manifest frame count mismatch"
 track_count = len(manifest["tracks"])
 assert track_count == 6, f"Expected 6 tracks in manifest, found {track_count}"
 
@@ -112,26 +112,26 @@ for t in manifest["tracks"]:
         idx = t["scene_index"]
         assert t["start_frame"] == VO_START[idx], f"Start frame mismatch in scene {idx}"
         assert t["allocated_frames"] == VO_LEN[idx], f"Allocated frame mismatch in scene {idx}"
-        assert -18.0 <= t["integrated_lufs"] <= -14.0, f"Scene {idx} loudness ({t['integrated_lufs']}) outside broadcast range (-18 to -14 LUFS)"
+        assert -18.0 <= t["integrated_lufs"] <= -14.0, f"Scene {idx} loudness ({t.get('integrated_lufs')}) outside broadcast range (-18 to -14 LUFS)"
         assert t["true_peak_dbfs"] <= -1.0, f"Scene {idx} true peak ({t['true_peak_dbfs']}) exceeds -1.0 dBFS ceiling"
         total_manifest_cues += len(t["subtitle_cues"])
-assert total_manifest_cues == 16, f"Expected 16 cues in manifest, found {total_manifest_cues}"
+assert total_manifest_cues == 19, f"Expected 19 cues in manifest, found {total_manifest_cues}"
 
 # Verify edit decision list (EDL) integrity
 with open(f"{video_dir}/edit/edl.json") as ef:
     edl = json.load(ef)
-assert edl["total_frames"] == 4284, "EDL total frame count mismatch"
+assert edl["total_frames"] == 2852, "EDL total frame count mismatch"
 assert len(edl["cuts"]) == 5, f"Expected 5 cuts in EDL, found {len(edl['cuts'])}"
 edl_duration = sum((c["to"] - c["ss"]) for c in edl["cuts"])
-assert abs(edl_duration - 142.8) < 0.001, f"EDL duration sum mismatch: expected 142.8, got {edl_duration}"
+assert abs(edl_duration - (2852 / 30.0)) < 0.001, f"EDL duration sum mismatch: expected {2852 / 30.0}, got {edl_duration}"
 
 # Verify timings.sh calculation matches composition constants
 timings_out = subprocess.check_output([f"{base}/scripts/timings.sh", "bathroom-pattern"], text=True)
 assert f"VO_START = {VO_START};" in timings_out, "timings.sh VO_START mismatch"
 assert f"VO_LEN   = {VO_LEN};" in timings_out, "timings.sh VO_LEN mismatch"
-assert "TOTAL    = 4284 frames = 142.80s" in timings_out, "timings.sh TOTAL frames mismatch"
+assert "TOTAL    = 2852 frames = 95.07s" in timings_out, "timings.sh TOTAL frames mismatch"
 
-print("   Voiceover durations, timings calculation, manifest (SHA-256 integrity, EBU R128 compliance), EDL (5 cuts), captions (16 cues) & script verified.")
+print("   Voiceover durations, timings calculation, manifest (SHA-256 integrity, EBU R128 compliance), EDL (5 cuts), captions (19 cues) & script verified.")
 '
 
 python3 "${PROJECT_DIR}/scripts/generate-bathroom-manifest.py" --check >/dev/null
@@ -247,7 +247,7 @@ with open(orig_edl, "rb") as f1, open(os.path.join(dist, "04-edit-decision-list.
 with open(os.path.join(dist, "04-edit-decision-list.json")) as ef:
     staged_edl = json.load(ef)
     assert len(staged_edl.get("cuts", [])) == 5, "Staged EDL cuts count invalid"
-    assert staged_edl.get("total_frames") == 4284, "Staged EDL total frames mismatch"
+    assert staged_edl.get("total_frames") == 3047, "Staged EDL total frames mismatch"
 
 assert os.path.getsize(os.path.join(dist, "05-publishing-guide.md")) > 1000, "Staged publishing guide too small"
 assert os.path.getsize(os.path.join(dist, "07-voiceover-script.md")) > 1000, "Staged voiceover script too small"
@@ -273,9 +273,9 @@ srt_pattern = re.compile(r"(\d+)\n(\d{2}:\d{2}:\d{2},\d{3})\s*-->\s*(\d{2}:\d{2}
 vtt_pattern = re.compile(r"(\d+)\n(\d{2}:\d{2}:\d{2}\.\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}\.\d{3})\n(.*?)(?=\n\d+\n|\n*$)", re.DOTALL)
 staged_srt = list(srt_pattern.finditer(open(os.path.join(dist, "02-subtitles-en-IN.srt")).read().strip()))
 staged_vtt = list(vtt_pattern.finditer(open(os.path.join(dist, "02-subtitles-en-IN.vtt")).read().strip()))
-assert len(staged_srt) == 16, "Staged SRT cue count mismatch"
-assert len(staged_vtt) == 16, "Staged VTT cue count mismatch"
-for i in range(16):
+assert len(staged_srt) == 19, "Staged SRT cue count mismatch"
+assert len(staged_vtt) == 19, "Staged VTT cue count mismatch"
+for i in range(19):
     assert staged_srt[i].group(4).strip() == staged_vtt[i].group(4).strip(), f"Staged subtitle text mismatch at cue {i+1}"
 
 # Execute sha256sum verification across all staged bundle files
